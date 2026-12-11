@@ -1,12 +1,9 @@
 # Bibliotecas Arduino necessárias (para arduino-cli ou referência manual)
 #
 # Instalação via Gerenciador de Bibliotecas da IDE:
-#   - EmonLib
-#   - LiquidCrystal_I2C (Frank de Brabander)
+#   - hd44780 (Bill Perry) — LCD 16x2 I2C
 #
 # Via arduino-cli:
-#   arduino-cli lib install "EmonLib"
-#   arduino-cli lib install "LiquidCrystal I2C"
+#   arduino-cli lib install "hd44780"
 
-EmonLib
-LiquidCrystal I2C
+hd44780

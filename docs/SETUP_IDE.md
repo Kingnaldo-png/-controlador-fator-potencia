@@ -17,9 +17,9 @@ Em **Sketch → Incluir Biblioteca → Gerenciar Bibliotecas**, busque e instale
 
 | Biblioteca | Autor / origem | Uso |
 |------------|----------------|-----|
-| **EmonLib** | OpenEnergyMonitor | Vrms, Irms, potência e FP (`ControladorFP` / calibração) |
-| **hd44780** | Bill Perry | LCD 16x2 I2C (`SomenteCorrente` / `TesteLCD`) — preferir esta |
-| **LiquidCrystal_I2C** | Frank de Brabander (ou compatível) | Alternativa antiga; pode deixar tela em branco |
+| **hd44780** | Bill Perry | LCD 16x2 I2C (`ControladorFP`, `SomenteCorrente`, `TesteLCD`) |
+
+`CalibracaoSensores` e `DiagnosticoACS712` não precisam de biblioteca. A medição de V, I, P e FP é feita no próprio firmware (a EmonLib não é mais usada).
 
 ## 4. Sketches deste projeto
 
@@ -32,7 +32,7 @@ Em **Sketch → Incluir Biblioteca → Gerenciar Bibliotecas**, busque e instale
 
 1. Faça upload de `CalibracaoSensores` **antes** de energizar o banco automático.
 2. Ajuste trimpot / constantes conforme `docs/CALIBRACAO.md`.
-3. Copie os valores finais de `V_CAL`, `I_CAL` e `FASE_CAL` para `ControladorFP.ino`.
+3. Copie os valores finais de `V_CAL`, `I_CAL` e `ATRASO_V` para `ControladorFP.ino`.
 4. Faça upload de `ControladorFP` e só então habilite testes com carga indutiva.
 
 ## 6. Arduino CLI (já preparado neste PC)
@@ -40,8 +40,7 @@ Em **Sketch → Incluir Biblioteca → Gerenciar Bibliotecas**, busque e instale
 O `arduino-cli` 1.6.0 foi instalado em `%LOCALAPPDATA%\arduino-cli`, com:
 
 - Core `arduino:avr` (Uno)
-- Biblioteca **EmonLib** 1.1.0
-- Biblioteca **LiquidCrystal I2C** 1.1.2
+- Biblioteca **hd44780** 1.3.2
 
 Compilar:
 
@@ -62,7 +61,7 @@ Na Arduino IDE 2.x as mesmas bibliotecas aparecem se o diretório de libs do usu
 
 | Sintoma | Solução |
 |---------|---------|
-| LCD em branco | Trocar endereço I2C de `0x27` para `0x3F` (ou vice-versa) |
+| LCD em branco | Rodar `TesteLCD` e girar o trimpot azul do módulo I2C (contraste) |
 | Porta COM não aparece | Reinstalar driver CH340/FTDI; trocar cabo USB |
 | Erro de biblioteca | Confirmar nomes exatos no Gerenciador de Bibliotecas |
 | Relés ligam ao reset | Normal em alguns módulos; o `setup()` força HIGH (desligado) |

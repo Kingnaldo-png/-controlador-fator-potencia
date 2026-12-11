@@ -14,7 +14,7 @@ controlador-fator-potencia/
 │   ├── SETUP_IDE.md        ← Arduino IDE + bibliotecas
 │   ├── PINAGEM_5V.md       ← montagem lado 5 V
 │   ├── PINAGEM_AC.md       ← montagem lado rede AC
-│   ├── CALIBRACAO.md       ← trimpot + V_CAL / I_CAL / FASE_CAL
+│   ├── CALIBRACAO.md       ← trimpot + V_CAL / I_CAL / ATRASO_V
 │   └── TESTES.md           ← ensaios com carga indutiva
 ├── firmware/
 │   ├── ControladorFP/      ← firmware completo
@@ -58,5 +58,4 @@ Há tensão de rede. Trabalhe com o disjuntor desligado ao alterar fiação; iso
 
 ## Bibliotecas
 
-- EmonLib (OpenEnergyMonitor)
-- LiquidCrystal_I2C
+- hd44780 (Bill Perry), para o LCD I2C
