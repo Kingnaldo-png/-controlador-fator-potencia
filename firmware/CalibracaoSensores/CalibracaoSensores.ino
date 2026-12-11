@@ -5,7 +5,9 @@
  * Monitor Serial a 9600, com "New Line" selecionado.
  *
  * Etapas:
- * 1) Trimpot do ZMPT: faixa [min-max] de A0 perto de 150–870.
+ * 1) Trimpot do ZMPT: faixa [min-max] de A0 perto de 280–740.
+ *    O amplificador do módulo não passa de ~780; se o máximo ficar parado
+ *    nesse valor, a senoide está cortada e o FP nunca chega a 1.
  * 2) Carga resistiva ligada: ajuste V_CAL e I_CAL até bater com multímetro/alicate.
  * 3) Mesma carga: ajuste ATRASO_V até o FP ficar o mais perto possível de 1,000.
  *

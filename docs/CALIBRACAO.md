@@ -20,8 +20,13 @@ Use o sketch `firmware/CalibracaoSensores/` (banco forçado em OFF).
 | ☐ | Upload de `CalibracaoSensores` |
 | ☐ | Ligar disjuntor; relés devem permanecer desligados |
 | ☐ | No Serial, observar `A0 [min-max]` |
-| ☐ | Girar o trimpot azul do ZMPT até min≈150 e max≈870 |
-| ☐ | Confirmar que **não** satura em 0 nem em 1023 |
+| ☐ | Girar o trimpot azul do ZMPT até min≈280 e max≈740 |
+| ☐ | Confirmar que o máximo **varia** entre as linhas e não fica parado em ~780 |
+
+O amplificador do módulo ZMPT101B, alimentado com 5 V, não passa de ~780 no ADC.
+Se o máximo ficar sempre no mesmo valor, o pico da senoide está cortado: a tensão
+lida fica errada e o FP não passa de ~0,98 mesmo com carga resistiva. O sketch
+avisa com `A0 CORTANDO` no fim da linha.
 
 ## Etapa 2 — V_CAL e I_CAL
 
