@@ -19,7 +19,7 @@ const int PINO_TENSAO = A0;
 const int PINO_CORRENTE = A1;
 
 // Constantes de calibração (copiar do CalibracaoSensores)
-float V_CAL = 101.17;
+float V_CAL = 160.75;
 float I_CAL = 11.17;
 float ATRASO_V = 2.94; // atraso da tensão, em amostras de 500 us
 

@@ -23,7 +23,7 @@ const int PINO_CORRENTE = A1;
 const int pinosRele[] = {4, 5, 6, 7, 8};
 
 // --- AJUSTE AQUI DURANTE A CALIBRAÇÃO ---
-float V_CAL = 101.17;
+float V_CAL = 160.75;
 float I_CAL = 11.17;
 float ATRASO_V = 2.94; // atraso da tensão, em amostras de 500 us
 

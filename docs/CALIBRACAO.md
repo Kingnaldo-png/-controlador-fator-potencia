@@ -63,9 +63,9 @@ Se o FP aparecer acima de 1,00, a escala de tensão ou corrente ainda está erra
 
 | Parâmetro | Valor final | Data |
 |-----------|-------------|------|
-| V_CAL | 101.17 (Etapa 2, 11/12/2026) | |
-| I_CAL | 11.17 (Etapa 2, 11/12/2026) | |
-| ATRASO_V | | |
+| V_CAL | 160.75 (trimpot reajustado para A0 ≈ 280–740) | 11/12/2026 |
+| I_CAL | 11.17 | 11/12/2026 |
+| ATRASO_V | 2.94 (FP ≈ 0,99 com lâmpada incandescente) | 11/12/2026 |
 | Tensão da rede (127/220) | 128,7 V medido | |
 | Modelo ACS712 (5A/20A) | | |
 | Endereço I2C LCD | 0x27 / 0x3F | |
