@@ -169,5 +169,9 @@ void loop() {
   Serial.print(F(" I_CAL="));
   Serial.print(I_CAL, 2);
   Serial.print(F(" ATRASO_V="));
-  Serial.println(ATRASO_V, 2);
+  Serial.print(ATRASO_V, 2);
+  if (a0Max >= 760 || a0Min <= 20) {
+    Serial.print(F("  <- A0 CORTANDO: gire o trimpot do ZMPT para reduzir"));
+  }
+  Serial.println();
 }
