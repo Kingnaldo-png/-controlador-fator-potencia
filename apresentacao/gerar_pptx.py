@@ -266,7 +266,7 @@ def rodape_todos():
     for n, s in enumerate(slides_info, start=1):
         if n == 1:
             continue
-        caixa_texto(s, 0.5, 7.08, 8, 0.3, "Controlador Automático de Fator de Potência · UFMT · Sistemas Embarcados",
+        caixa_texto(s, 0.5, 7.08, 10.5, 0.3, "Controlador Automático de Fator de Potência · UFMT · Sistemas Embarcados · Prof. Jésus Franco Bueno",
                     tam=10, cor=GRAY)
         caixa_texto(s, 11.8, 7.08, 1.0, 0.3, f"{n} / {total}", tam=10, cor=GRAY, alinh=PP_ALIGN.RIGHT)
 
@@ -283,17 +283,22 @@ def s_capa():
     veu.fill.transparency = 0.2
     veu.line.fill.background()
     _transparencia(veu, 22000)
-    t1 = caixa_texto(s, 0.8, 1.7, 11.5, 0.5, "PROJETO DE SISTEMAS EMBARCADOS · UFMT", tam=16, cor=TEAL, negrito=True)
-    t2 = caixa_texto(s, 0.8, 2.2, 11.5, 1.8, "Controlador Automático\nde Fator de Potência", tam=50, negrito=True)
-    t3 = caixa_texto(s, 0.8, 4.15, 11.5, 0.5, "Arduino Uno · ZMPT101B · ACS712 · banco capacitivo binário · ESP32 · app Flutter",
+    t1 = caixa_texto(s, 0.8, 1.2, 11.5, 0.5, "UFMT · DISCIPLINA DE SISTEMAS EMBARCADOS", tam=16, cor=TEAL, negrito=True)
+    t2 = caixa_texto(s, 0.8, 1.7, 11.5, 1.8, "Controlador Automático\nde Fator de Potência", tam=50, negrito=True)
+    t3 = caixa_texto(s, 0.8, 3.65, 11.5, 0.5, "Arduino Uno · ZMPT101B · ACS712 · banco capacitivo binário · ESP32 · app Flutter",
                      tam=19, cor=AMBER)
-    t4 = caixa_texto(s, 0.8, 5.3, 11.5, 0.9,
-                     "Equipe: (inserir nomes)\ngithub.com/Kingnaldo-png/-controlador-fator-potencia  ·  "
-                     "github.com/JUSTMAZZO/-controlador-fator-potencia", tam=13, cor=MUTED)
+    t4 = caixa_texto(s, 0.8, 4.55, 11.5, 1.6,
+                     ["Alunos: Reinaldo Santana · Guilherme Emanuel Ferraz · João Vitor Soares · Nicholas Amarante",
+                      "Professor: Jésus Franco Bueno"], tam=17, cor=FG)
+    t6 = caixa_texto(s, 0.8, 5.75, 11.5, 0.6,
+                     "github.com/Kingnaldo-png/-controlador-fator-potencia  ·  "
+                     "github.com/JUSTMAZZO/-controlador-fator-potencia", tam=12, cor=MUTED)
     t5 = caixa_texto(s, 10.3, 7.05, 2.9, 0.3, "imagem ilustrativa", tam=9, cor=MUTED, alinh=PP_ALIGN.RIGHT)
-    animar(s, [t1, t2, t3, t4], passo=350)
+    animar(s, [t1, t2, t3, t4, t6], passo=350)
     notas(s, """
-[~40 s] Boa tarde. Nosso projeto é um controlador automático de fator de potência para uma instalação monofásica de 127 V.
+[~40 s] Boa tarde, professor Jésus e colegas. Somos Reinaldo Santana, Guilherme Emanuel Ferraz, João Vitor Soares e
+Nicholas Amarante, e este é o nosso trabalho da disciplina de Sistemas Embarcados.
+Nosso projeto é um controlador automático de fator de potência para uma instalação monofásica de 127 V.
 Ele mede tensão e corrente com sensores analógicos, calcula o fator de potência num Arduino Uno e liga capacitores
 automaticamente para corrigir o FP quando ele cai abaixo do limite da ANEEL.
 Além do controlador, integramos uma ponte Wi-Fi com ESP32 e um aplicativo Flutter para monitorar e comandar o sistema pelo celular.
@@ -1038,10 +1043,13 @@ def s_fim():
     g = imagem(s, MIDIA / "gif_triangulo.gif", 7.0, 1.6, 5.8, 3.26)
     t1 = caixa_texto(s, 0.8, 2.2, 6, 1.0, "Obrigado!", tam=54, negrito=True)
     t2 = caixa_texto(s, 0.8, 3.4, 6, 0.6, "Perguntas?", tam=28, cor=AMBER)
-    t3 = caixa_texto(s, 0.8, 5.2, 12, 1.0,
+    eq = caixa_texto(s, 0.8, 4.3, 6, 0.9,
+                     ["Reinaldo Santana · Guilherme Emanuel Ferraz", "João Vitor Soares · Nicholas Amarante"],
+                     tam=15, cor=FG)
+    t3 = caixa_texto(s, 0.8, 5.5, 12, 1.0,
                      "github.com/Kingnaldo-png/-controlador-fator-potencia\ngithub.com/JUSTMAZZO/-controlador-fator-potencia",
-                     tam=15, cor=MUTED, fonte=MONO)
-    animar(s, [t1, t2, g, t3], passo=350)
+                     tam=14, cor=MUTED, fonte=MONO)
+    animar(s, [t1, t2, g, eq, t3], passo=350)
     notas(s, """
 [~20 s + perguntas] Obrigado. O código, a documentação e esta apresentação estão nos repositórios. Ficamos abertos a perguntas.
 Possíveis perguntas: por que binário e não estágios iguais (mais níveis com menos relés); por que não usar EmonLib
