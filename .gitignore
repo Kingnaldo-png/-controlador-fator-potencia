@@ -7,4 +7,6 @@ build/
 .idea/
 *.tmp
 Thumbs.db
+apresentacao/_preview/
+__pycache__/
 Desktop.ini

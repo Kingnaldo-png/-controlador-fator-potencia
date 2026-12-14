@@ -19,9 +19,13 @@ controlador-fator-potencia/
 ├── firmware/
 │   ├── ControladorFP/      ← firmware completo
 │   └── CalibracaoSensores/ ← sketch auxiliar (banco OFF)
-└── scripts/
-    ├── compilar.ps1        ← valida build no Uno
-    └── upload.ps1          ← grava sketch na porta COM
+├── scripts/
+│   ├── compilar.ps1        ← valida build no Uno
+│   └── upload.ps1          ← grava sketch na porta COM
+└── apresentacao/
+    ├── Controlador_FP_Apresentacao.pptx  ← slides (roteiro nas anotações)
+    ├── gerar_midia.py      ← GIFs, diagramas e gráficos (midia/)
+    └── gerar_pptx.py       ← monta o PowerPoint
 ```
 
 ## Compilar / gravar
