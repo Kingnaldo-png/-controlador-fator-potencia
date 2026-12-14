@@ -10,3 +10,6 @@ Thumbs.db
 apresentacao/_preview/
 __pycache__/
 Desktop.ini
+
+relatorio/_*
+~$*.docx

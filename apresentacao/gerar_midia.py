@@ -2,6 +2,7 @@
 
 import io
 import math
+import os
 from pathlib import Path
 
 import matplotlib
@@ -12,20 +13,34 @@ import numpy as np
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 from PIL import Image
 
-SAIDA = Path(__file__).parent / "midia"
-SAIDA.mkdir(exist_ok=True)
+# MIDIA_TEMA=claro gera as figuras com fundo branco (relatório impresso)
+SAIDA = Path(os.environ.get("MIDIA_SAIDA", Path(__file__).parent / "midia"))
+SAIDA.mkdir(parents=True, exist_ok=True)
 
-BG = "#0F172A"
-PANEL = "#1E293B"
-FG = "#E2E8F0"
-MUTED = "#94A3B8"
-AMBER = "#F59E0B"
-TEAL = "#2DD4BF"
-BLUE = "#60A5FA"
-RED = "#F87171"
-GREEN = "#4ADE80"
-PURPLE = "#A78BFA"
-GRAY = "#475569"
+if os.environ.get("MIDIA_TEMA") == "claro":
+    BG = "#FFFFFF"
+    PANEL = "#F1F5F9"
+    FG = "#0F172A"
+    MUTED = "#475569"
+    AMBER = "#B45309"
+    TEAL = "#0F766E"
+    BLUE = "#1D4ED8"
+    RED = "#B91C1C"
+    GREEN = "#15803D"
+    PURPLE = "#6D28D9"
+    GRAY = "#94A3B8"
+else:
+    BG = "#0F172A"
+    PANEL = "#1E293B"
+    FG = "#E2E8F0"
+    MUTED = "#94A3B8"
+    AMBER = "#F59E0B"
+    TEAL = "#2DD4BF"
+    BLUE = "#60A5FA"
+    RED = "#F87171"
+    GREEN = "#4ADE80"
+    PURPLE = "#A78BFA"
+    GRAY = "#475569"
 
 ESTAGIOS = [1, 2, 4, 8, 15]
 VAR_POR_UF = 2 * math.pi * 60 * 127**2 * 1e-6
@@ -480,7 +495,7 @@ def diag_pinagem():
     ax = eixo_diagrama(fig)
     ax.add_patch(FancyBboxPatch((6.0, 1.2), 4.0, 6.4, boxstyle="round,pad=0.05,rounding_size=0.3", fc="#1D4ED8",
                                 ec=BLUE, lw=2))
-    ax.text(8.0, 7.0, "ARDUINO UNO", ha="center", fontsize=17, weight="bold")
+    ax.text(8.0, 7.0, "ARDUINO UNO", ha="center", fontsize=17, weight="bold", color="white")
     esq = [("A0", "ZMPT101B  OUT", BLUE), ("A1", "ACS712  OUT", TEAL), ("A4", "LCD  SDA", PURPLE),
            ("A5", "LCD  SCL", PURPLE), ("5V", "VCC sensores + LCD", RED), ("GND", "GND comum", GRAY)]
     dir_ = [("D2", "ESP32 TX2 (GPIO17)", PURPLE), ("D3", "ESP32 RX2 via divisor", PURPLE), ("D4", "IN1 relé 1 µF", AMBER),
@@ -488,14 +503,15 @@ def diag_pinagem():
             ("D8", "IN5 relé 15 µF", AMBER)]
     for k, (pino, alvo, cor) in enumerate(esq):
         y = 6.2 - k * 0.85
-        ax.text(6.25, y, pino, fontsize=13, weight="bold", va="center", family="Consolas")
+        ax.text(6.25, y, pino, fontsize=13, weight="bold", va="center", family="Consolas", color="white")
         ax.plot([5.9, 3.8], [y, y], color=cor, lw=3)
         ax.add_patch(FancyBboxPatch((0.4, y - 0.3), 3.4, 0.6, boxstyle="round,pad=0.02,rounding_size=0.1", fc=PANEL,
                                     ec=cor, lw=1.6))
         ax.text(2.1, y, alvo, ha="center", va="center", fontsize=12)
     for k, (pino, alvo, cor) in enumerate(dir_):
         y = 6.4 - k * 0.78
-        ax.text(9.75, y, pino, fontsize=13, weight="bold", va="center", ha="right", family="Consolas")
+        ax.text(9.75, y, pino, fontsize=13, weight="bold", va="center", ha="right", family="Consolas",
+                color="white")
         ax.plot([10.1, 12.2], [y, y], color=cor, lw=3)
         ax.add_patch(FancyBboxPatch((12.2, y - 0.28), 3.4, 0.56, boxstyle="round,pad=0.02,rounding_size=0.1",
                                     fc=PANEL, ec=cor, lw=1.6))
@@ -608,7 +624,7 @@ def diag_divisor():
     ax.plot([9.2, 9.2], [3.4, 2.9], color=GRAY, lw=2.5)
     ax.plot([8.9, 9.5], [2.9, 2.9], color=GRAY, lw=3)
     ax.text(9.2, 2.5, "GND", ha="center", fontsize=11, color=MUTED)
-    ax.text(11.2, 5.75, "≈ 3,33 V", fontsize=12, color=AMBER)
+    ax.text(10.5, 5.15, "≈ 3,33 V", fontsize=12, color=AMBER, ha="center")
     ax.text(4.4, 3.7, "D2 (RX)", fontsize=13, family="Consolas")
     ax.text(11.6, 3.7, "GPIO17 (TX2)", fontsize=13, ha="right", family="Consolas")
     seta(ax, (11.8, 3.4), (4.2, 3.4), TEAL, "3,3 V já é HIGH para o Uno", fs=12, desloc=(-1.6, -0.35))
